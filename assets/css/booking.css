@@ -1,0 +1,516 @@
+/* ================================================================
+   McAfee Mediation – Booking Form Styles
+   Palette based on wireframe: navy #2B3A5C, warm white, mid-grey
+   ================================================================ */
+
+:root {
+  --mcb-navy:        #2B3A5C;
+  --mcb-navy-light:  #3D5080;
+  --mcb-accent:      #C5A84B;   /* gold accent */
+  --mcb-bg:          #F5F4F2;
+  --mcb-surface:     #FFFFFF;
+  --mcb-border:      #D9D9D6;
+  --mcb-text:        #1A1A1A;
+  --mcb-muted:       #6B6B6B;
+  --mcb-danger:      #C0392B;
+  --mcb-success:     #27725A;
+  --mcb-radius:      6px;
+  --mcb-shadow:      0 2px 12px rgba(0,0,0,.09);
+  --mcb-transition:  .18s ease;
+}
+
+/* ── Wrap ─────────────────────────────────────────────────────── */
+.mcafee-booking-wrap {
+  font-family: 'Georgia', serif;
+  font-size: 15px;
+  color: var(--mcb-text);
+  background: var(--mcb-bg);
+  border: 1px solid var(--mcb-border);
+  border-radius: var(--mcb-radius);
+  padding: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: var(--mcb-shadow);
+}
+
+/* ── Progress Bar ─────────────────────────────────────────────── */
+.mcafee-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36px;
+  gap: 0;
+}
+.mcafee-progress__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.mcafee-progress__num {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--mcb-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-family: sans-serif;
+  font-weight: 600;
+  color: var(--mcb-muted);
+  background: var(--mcb-surface);
+  transition: background var(--mcb-transition), border-color var(--mcb-transition), color var(--mcb-transition);
+}
+.mcafee-progress__label {
+  font-size: 11px;
+  font-family: sans-serif;
+  color: var(--mcb-muted);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.mcafee-progress__line {
+  flex: 1;
+  height: 2px;
+  background: var(--mcb-border);
+  margin: 0 12px;
+  margin-bottom: 18px;
+  transition: background var(--mcb-transition);
+}
+/* Active / done states */
+.mcafee-progress__step.active .mcafee-progress__num,
+.mcafee-progress__step.done   .mcafee-progress__num {
+  background: var(--mcb-navy);
+  border-color: var(--mcb-navy);
+  color: #fff;
+}
+.mcafee-progress__step.active .mcafee-progress__label {
+  color: var(--mcb-navy);
+  font-weight: 600;
+}
+.mcafee-progress__line.done {
+  background: var(--mcb-navy);
+}
+
+/* ── Step layout ──────────────────────────────────────────────── */
+.mcafee-step__inner {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  min-height: 400px;
+}
+.mcafee-step__inner--form {
+  grid-template-columns: 1fr;
+}
+.mcafee-step__footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--mcb-border);
+}
+
+/* ── Panel headings ───────────────────────────────────────────── */
+.mcafee-panel__heading {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--mcb-navy);
+  margin: 0 0 16px;
+  font-family: sans-serif;
+}
+
+/* ── Neutral cards (left sidebar) ────────────────────────────── */
+.mcafee-neutrals-panel {
+  border-right: 1px solid var(--mcb-border);
+  padding-right: 20px;
+}
+.mcafee-neutrals__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mcafee-neutral-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--mcb-border);
+  border-radius: var(--mcb-radius);
+  background: var(--mcb-surface);
+  cursor: pointer;
+  transition: border-color var(--mcb-transition), box-shadow var(--mcb-transition);
+}
+.mcafee-neutral-card:hover {
+  border-color: var(--mcb-navy-light);
+  box-shadow: 0 1px 6px rgba(0,0,0,.08);
+}
+.mcafee-neutral-card.selected {
+  border-color: var(--mcb-navy);
+  background: #EEF1F7;
+}
+.mcafee-neutral-card img {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--mcb-border);
+  flex-shrink: 0;
+}
+.mcafee-neutral-card__avatar-placeholder {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: #C4C9D4;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  color: #fff;
+  font-family: sans-serif;
+}
+.mcafee-neutral-card__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mcb-navy);
+  font-family: sans-serif;
+  line-height: 1.3;
+}
+
+/* Skeleton loader */
+.mcafee-skeleton {
+  background: linear-gradient(90deg, #e8e8e5 25%, #d8d8d4 50%, #e8e8e5 75%);
+  background-size: 200% 100%;
+  animation: mcb-shimmer 1.4s infinite;
+  border-radius: var(--mcb-radius);
+}
+.mcafee-skeleton--card { height: 66px; }
+@keyframes mcb-shimmer { to { background-position: -200% 0; } }
+
+/* ── Calendar panel ───────────────────────────────────────────── */
+.mcafee-calendar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.mcafee-neutral-filter-box {
+  background: var(--mcb-surface);
+  border: 1px solid var(--mcb-border);
+  border-radius: var(--mcb-radius);
+  padding: 14px 16px;
+}
+.mcafee-filter-hint {
+  font-size: 12px;
+  color: var(--mcb-muted);
+  margin: 0 0 10px;
+  font-family: sans-serif;
+}
+.mcafee-neutral-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mcafee-neutral-checkboxes label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-family: sans-serif;
+  cursor: pointer;
+}
+.mcafee-neutral-checkboxes input[type="checkbox"] {
+  accent-color: var(--mcb-navy);
+  width: 15px; height: 15px;
+}
+
+/* Calendar widget */
+.mcafee-calendar {
+  background: var(--mcb-surface);
+  border: 1px solid var(--mcb-border);
+  border-radius: var(--mcb-radius);
+  overflow: hidden;
+}
+.mcafee-cal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--mcb-border);
+}
+.mcafee-cal__month-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mcb-navy);
+  font-family: sans-serif;
+}
+.mcafee-cal__nav {
+  background: none;
+  border: 1px solid var(--mcb-border);
+  border-radius: 50%;
+  width: 30px; height: 30px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--mcb-navy);
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--mcb-transition);
+}
+.mcafee-cal__nav:hover { background: #EEF1F7; }
+.mcafee-cal__nav:disabled { opacity: .35; cursor: default; }
+
+.mcafee-cal__days-header {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  background: var(--mcb-navy);
+  padding: 6px 0;
+}
+.mcafee-cal__days-header span {
+  text-align: center;
+  font-size: 11px;
+  font-family: sans-serif;
+  font-weight: 600;
+  color: rgba(255,255,255,.8);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.mcafee-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  padding: 8px;
+  gap: 4px;
+}
+.mcafee-cal__cell {
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--mcb-radius);
+  font-size: 13px;
+  font-family: sans-serif;
+  cursor: pointer;
+  transition: background var(--mcb-transition), color var(--mcb-transition);
+}
+.mcafee-cal__cell:hover:not(.disabled):not(.empty) {
+  background: #EEF1F7;
+}
+.mcafee-cal__cell.empty   { cursor: default; }
+.mcafee-cal__cell.today   { font-weight: 700; color: var(--mcb-navy); }
+.mcafee-cal__cell.past    { color: #ccc; cursor: default; }
+.mcafee-cal__cell.booked  { background: #F5E6E4; color: #c0392b; cursor: not-allowed; text-decoration: line-through; }
+.mcafee-cal__cell.selected {
+  background: var(--mcb-navy);
+  color: #fff;
+  font-weight: 700;
+}
+.mcafee-cal__cell.available { color: var(--mcb-text); }
+
+/* Time slots */
+.mcafee-timeslots {
+  background: var(--mcb-surface);
+  border: 1px solid var(--mcb-border);
+  border-radius: var(--mcb-radius);
+  padding: 16px;
+}
+.mcafee-timeslots h4 {
+  font-size: 13px;
+  font-family: sans-serif;
+  font-weight: 700;
+  color: var(--mcb-navy);
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.mcafee-timeslots__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mcafee-timeslot-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--mcb-border);
+  border-radius: 20px;
+  background: var(--mcb-surface);
+  font-size: 12px;
+  font-family: sans-serif;
+  cursor: pointer;
+  transition: all var(--mcb-transition);
+  color: var(--mcb-text);
+}
+.mcafee-timeslot-btn:hover {
+  border-color: var(--mcb-navy);
+  color: var(--mcb-navy);
+}
+.mcafee-timeslot-btn.selected {
+  background: var(--mcb-navy);
+  border-color: var(--mcb-navy);
+  color: #fff;
+}
+
+/* Selection summary */
+.mcafee-selection-summary {
+  font-size: 13px;
+  color: var(--mcb-muted);
+  font-family: sans-serif;
+  flex: 1;
+}
+.mcafee-selection-summary strong {
+  color: var(--mcb-navy);
+}
+
+/* ── Step 2 form ──────────────────────────────────────────────── */
+.mcafee-form-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+.mcafee-form-row--half .mcafee-field { flex: 1; }
+.mcafee-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.mcafee-field label {
+  font-size: 12px;
+  font-family: sans-serif;
+  font-weight: 600;
+  color: var(--mcb-navy);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.mcafee-field .req { color: var(--mcb-danger); }
+.mcafee-field input,
+.mcafee-field select,
+.mcafee-field textarea {
+  border: 1px solid var(--mcb-border);
+  border-radius: var(--mcb-radius);
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--mcb-text);
+  background: var(--mcb-surface);
+  transition: border-color var(--mcb-transition), box-shadow var(--mcb-transition);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+.mcafee-field input:focus,
+.mcafee-field select:focus,
+.mcafee-field textarea:focus {
+  border-color: var(--mcb-navy);
+  box-shadow: 0 0 0 3px rgba(43,58,92,.12);
+}
+.mcafee-field input.error,
+.mcafee-field select.error {
+  border-color: var(--mcb-danger);
+}
+
+/* ── Step 3 confirm ───────────────────────────────────────────── */
+.mcafee-confirm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.mcafee-confirm-block {
+  background: var(--mcb-surface);
+  border: 1px solid var(--mcb-border);
+  border-radius: var(--mcb-radius);
+  padding: 16px 18px;
+}
+.mcafee-confirm-block h4 {
+  font-size: 11px;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--mcb-muted);
+  margin: 0 0 8px;
+}
+.mcafee-confirm-block p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.mcafee-btn {
+  padding: 10px 24px;
+  border-radius: var(--mcb-radius);
+  font-size: 13px;
+  font-family: sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--mcb-transition);
+  letter-spacing: .03em;
+  border: 2px solid transparent;
+}
+.mcafee-btn--primary {
+  background: var(--mcb-navy);
+  color: #fff;
+  border-color: var(--mcb-navy);
+}
+.mcafee-btn--primary:hover:not(:disabled) {
+  background: var(--mcb-navy-light);
+  border-color: var(--mcb-navy-light);
+}
+.mcafee-btn--primary:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.mcafee-btn--ghost {
+  background: transparent;
+  color: var(--mcb-navy);
+  border-color: var(--mcb-navy);
+}
+.mcafee-btn--ghost:hover {
+  background: #EEF1F7;
+}
+.mcafee-btn--submit { min-width: 160px; }
+
+/* ── Success ──────────────────────────────────────────────────── */
+.mcafee-success {
+  text-align: center;
+  padding: 60px 20px;
+}
+.mcafee-success__icon {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--mcb-success);
+  color: #fff;
+  font-size: 28px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.mcafee-success h2 {
+  color: var(--mcb-navy);
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+/* ── Error banner ─────────────────────────────────────────────── */
+.mcafee-error-banner {
+  background: #FEE8E7;
+  border: 1px solid #E8A9A5;
+  border-radius: var(--mcb-radius);
+  padding: 12px 16px;
+  font-family: sans-serif;
+  font-size: 13px;
+  color: var(--mcb-danger);
+  margin-top: 16px;
+}
+
+/* ── Admin styles ─────────────────────────────────────────────── */
+.booking-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.status-pending   { background: #FFF3CD; color: #856404; }
+.status-confirmed { background: #D4EDDA; color: #155724; }
+.status-cancelled { background: #F8D7DA; color: #721C24; }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 680px) {
+  .mcafee-booking-wrap { padding: 20px 14px; }
+  .mcafee-step__inner  { grid-template-columns: 1fr; }
+  .mcafee-neutrals-panel { border-right: none; border-bottom: 1px solid var(--mcb-border); padding-right: 0; padding-bottom: 20px; }
+  .mcafee-form-row--half { flex-direction: column; }
+  .mcafee-confirm-grid { grid-template-columns: 1fr; }
+  .mcafee-progress__label { display: none; }
+}
